@@ -1,11 +1,11 @@
 /**
  * The entry of this module's Vue bundle (used verbatim by the core's `vue.build.mjs` instead of
- * the generated one): the "Send message" action on the cards of the core's People browser,
- * the entry `mail` of its extension slot `user.card-actions` (see "Card actions" in the core's
+ * the generated one): the "Send message" action on the core's user cards (`UserCard`),
+ * the entry `mail` of their extension slot `user.card-actions` (see "Card actions" in the core's
  * docs/develop/ui-js-vuejs-extensions.md).
  */
 import { register, registerSlotComponent } from '@humhub/vue';
-import MailPeopleCardAction from './components/MailPeopleCardAction.vue';
+import MailUserCardAction from './components/MailUserCardAction.vue';
 
-register('MailPeopleCardAction', MailPeopleCardAction);
-registerSlotComponent('user.card-actions', 'MailPeopleCardAction', { id: 'mail', sortOrder: 300 });
+register('MailUserCardAction', MailUserCardAction);
+registerSlotComponent('user.card-actions', 'MailUserCardAction', { id: 'mail', sortOrder: 300 });

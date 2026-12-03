@@ -1,17 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
-import MailPeopleCardAction, { resetRecipientStates } from '../../vue/components/MailPeopleCardAction.vue';
+import MailUserCardAction, { resetRecipientStates } from '../../vue/components/MailUserCardAction.vue';
 
 await import('@humhub-core/resources/js/humhub/humhub.url.js');
 await import('@humhub-core/resources/js/humhub/humhub.vue.js');
 
 let getCalls;
-let preloads;
 let states;
 let wrappers;
 
 const mountAction = (id, props = {}) => {
-    const wrapper = mount(MailPeopleCardAction, {
+    const wrapper = mount(MailUserCardAction, {
         props: { user: { id, displayName: 'User ' + id }, ...props },
         // The slot spreads its whole context onto the action.
         attrs: { state: { isSelf: false }, followEnabled: true },
@@ -20,13 +19,12 @@ const mountAction = (id, props = {}) => {
     return wrapper;
 };
 const idsRequested = (url) => decodeURIComponent(new URL(url, 'http://localhost').searchParams.get('ids')).split(',').map(Number);
-// The loader flushes after the current render (setTimeout 0).
+// The store asks after the current render.
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0)).then(flushPromises);
 
 beforeEach(() => {
     resetRecipientStates();
     getCalls = [];
-    preloads = [];
     wrappers = [];
     states = {
         2: { canMessage: true, url: '/mail/mail/create?userGuid=guid-2' },
@@ -43,17 +41,13 @@ beforeEach(() => {
         });
         return Promise.resolve({ results });
     };
-    globalThis.humhubStubs.i18n.preload = (categories) => {
-        preloads.push(categories);
-        return Promise.resolve();
-    };
 });
 
 afterEach(() => {
     wrappers.forEach((wrapper) => wrapper.unmount());
 });
 
-describe('MailPeopleCardAction', () => {
+describe('MailUserCardAction', () => {
     it('asks for the users of all cards of a render in one request', async () => {
         const writable = mountAction(2);
         const refusing = mountAction(3);
@@ -63,7 +57,6 @@ describe('MailPeopleCardAction', () => {
         expect(getCalls).toHaveLength(1);
         expect(getCalls[0]).toContain('mail/recipient-states');
         expect(idsRequested(getCalls[0])).toEqual([2, 3, 9]);
-        expect(preloads).toEqual([['MailModule.base']]);
 
         expect(writable.find('button').exists()).toBe(true);
         expect(refusing.find('button').exists()).toBe(false);
@@ -85,14 +78,6 @@ describe('MailPeopleCardAction', () => {
         expect(button.attributes('followenabled')).toBeUndefined();
     });
 
-    it('takes the button classes of the directory when it names them', async () => {
-        const wrapper = mountAction(2, { buttons: { mailClass: 'btn btn-accent' } });
-        await tick();
-
-        expect(wrapper.find('button').classes()).toEqual(expect.arrayContaining(['entity-card-action', 'btn', 'btn-accent']));
-        expect(wrapper.find('button').classes()).not.toContain('btn-light');
-    });
-
     it('opens the new conversation form in the global modal', async () => {
         const loaded = [];
         globalThis.humhubStubs.modal.global.load = (url) => {
@@ -107,7 +92,11 @@ describe('MailPeopleCardAction', () => {
         expect(loaded).toEqual(['/mail/mail/create?userGuid=guid-2']);
     });
 
-    it('asks for a user once per page load', async () => {
+    it('declares its translations for the slot to load', () => {
+        expect(MailUserCardAction.i18nCategories).toEqual(['MailModule.base']);
+    });
+
+    it('asks for a user once while a card shows it', async () => {
         mountAction(2);
         await tick();
         const again = mountAction(2);
@@ -123,5 +112,17 @@ describe('MailPeopleCardAction', () => {
         await tick();
 
         expect(wrapper.find('button').exists()).toBe(false);
+    });
+
+    it('asks again for a user no card showed any more', async () => {
+        const first = mountAction(2);
+        await tick();
+        first.unmount();
+        wrappers = wrappers.filter((wrapper) => wrapper !== first);
+
+        mountAction(2);
+        await tick();
+
+        expect(getCalls).toHaveLength(2);
     });
 });

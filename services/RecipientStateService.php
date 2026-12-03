@@ -20,8 +20,8 @@ use humhub\modules\user\models\User;
 use Yii;
 
 /**
- * Whether the current user may write to other users — the "Send message" action on the cards of
- * the People browser (`vue/components/MailPeopleCardAction.vue`), answered by
+ * Whether the current user may write to other users — the "Send message" action on the core's user
+ * cards (`vue/components/MailUserCardAction.vue`), answered by
  * `GET /api/v2/mail/recipient-states` ({@see \humhub\modules\mail\controllers\api\RecipientController}).
  *
  * The rules are the ones of the profile's "Send message" entry ({@see \humhub\modules\mail\Events::onProfileHeaderControlsMenuInit()})
