@@ -9,6 +9,8 @@
 namespace humhub\modules\mail;
 
 use humhub\commands\IntegrityController;
+use humhub\components\VueExtensions;
+use humhub\events\VueExtensionsEvent;
 use humhub\helpers\ControllerHelper;
 use humhub\modules\mail\assets\MailVueAsset;
 use humhub\modules\mail\helpers\Url;
@@ -237,17 +239,16 @@ class Events
     }
 
     /**
-     * Registers the "Send message" action of the cards of the People browser (the entry `mail`
-     * of the `user.card-actions` slot, `vue/components/MailPeopleCardAction.vue`) for a caller who
-     * may start conversations.
+     * User cards on the page: registers their "Send message" action (the entry `mail` of the
+     * `user.card-actions` slot, `vue/components/MailUserCardAction.vue`) for a caller who may
+     * start conversations.
      *
-     * @param $event
      * @since 3.5.0
      */
-    public static function onPeopleBrowserInit($event)
+    public static function onVueExtensionsRegister(VueExtensionsEvent $event): void
     {
-        if (RecipientStateService::canStartConversation()) {
-            MailVueAsset::register(Yii::$app->view);
+        if ($event->is(VueExtensions::USER_CARD) && RecipientStateService::canStartConversation()) {
+            MailVueAsset::register($event->view);
         }
     }
 

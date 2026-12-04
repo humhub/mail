@@ -14,8 +14,8 @@ use Yii;
 use yii\web\ForbiddenHttpException;
 
 /**
- * Whether the caller may write to users — the "Send message" action on the cards of the core's
- * People browser (`vue/components/MailPeopleCardAction.vue` in the extension slot
+ * Whether the caller may write to users — the "Send message" action on the core's user cards
+ * (`vue/components/MailUserCardAction.vue` in the extension slot
  * `user.card-actions`).
  *
  * @since 3.5.0

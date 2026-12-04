@@ -1,9 +1,9 @@
 <?php
 
 use humhub\commands\IntegrityController;
+use humhub\components\VueExtensions;
 use humhub\modules\user\models\User;
 use humhub\modules\user\widgets\HeaderControlsMenu;
-use humhub\modules\user\widgets\PeopleBrowser;
 use humhub\widgets\TopMenu;
 use humhub\widgets\NotificationArea;
 
@@ -20,7 +20,7 @@ return [
         ['class' => TopMenu::class, 'event' => TopMenu::EVENT_INIT, 'callback' => ['humhub\modules\mail\Events', 'onTopMenuInit']],
         ['class' => NotificationArea::class, 'event' => NotificationArea::EVENT_INIT, 'callback' => ['humhub\modules\mail\Events', 'onNotificationAddonInit']],
         ['class' => HeaderControlsMenu::class, 'event' => HeaderControlsMenu::EVENT_INIT, 'callback' => ['humhub\modules\mail\Events', 'onProfileHeaderControlsMenuInit']],
-        ['class' => PeopleBrowser::class, 'event' => PeopleBrowser::EVENT_INIT, 'callback' => ['humhub\modules\mail\Events', 'onPeopleBrowserInit']],
+        ['class' => VueExtensions::class, 'event' => VueExtensions::EVENT_REGISTER, 'callback' => ['humhub\modules\mail\Events', 'onVueExtensionsRegister']],
         ['class' => IntegrityController::class, 'event' => IntegrityController::EVENT_ON_RUN, 'callback' => ['humhub\modules\mail\Events', 'onIntegrityCheck']],
         ['class' => 'humhub\modules\rest\Module', 'event' => 'restApiAddRules', 'callback' => ['humhub\modules\mail\Events', 'onRestApiAddRules']],
         ['class' => 'humhub\widgets\MetaSearchWidget', 'event' => 'init', 'callback' => ['humhub\modules\mail\Events', 'onMetaSearchWidgetInit']],

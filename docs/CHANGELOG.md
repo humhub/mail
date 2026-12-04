@@ -28,6 +28,7 @@ Changelog
 - Enh: Adding a participant through the REST API notifies them like adding one in the messenger
 - Chg: Removed `MessageNotification` and the module's own "New message" mail views; existing participants are no longer mailed when someone joins a conversation
 - Enh: Compatibility with the core picker that replaces Select2 (humhub/humhub#8677)
+- Enh: The "Send message" action is on every user card of the core, not only in the People browser (`VueExtensions::USER_CARD`, humhub/humhub#8833)
 
 3.4.7 (Unreleased)
 ------------------
