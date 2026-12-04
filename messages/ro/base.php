@@ -13,7 +13,7 @@ return [
     'Search' => 'Căutare',
     'Send' => 'Trimite',
     'Subject' => '제목',
-    'Unpin' => 'Anulează Anunț',
+    'Unpin' => 'Anulează fixarea',
     'User' => 'Utilizator',
     'You' => 'Tu',
     '<strong>Confirm</strong> deleting conversation' => '',

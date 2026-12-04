@@ -18,7 +18,7 @@ return [
     'Send' => 'Bidali',
     'Subject' => 'Gaia',
     'Tags' => 'Etiketak',
-    'Unpin' => 'Ainguratu',
+    'Unpin' => 'Desainguratu',
     'Updated At' => 'Hemen eguneratua',
     'Updated By' => 'Honek eguneratua',
     'User' => 'Erabiltzailea',
