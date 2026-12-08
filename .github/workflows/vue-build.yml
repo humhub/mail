@@ -1,0 +1,20 @@
+name: Vue Build
+
+on:
+  push:
+    paths:
+      - 'vue/**'
+      - 'resources/js/humhub.*.vue.*'
+      - '.github/workflows/vue-build.yml'
+  pull_request:
+    paths:
+      - 'vue/**'
+      - 'resources/js/humhub.*.vue.*'
+      - '.github/workflows/vue-build.yml'
+  workflow_dispatch:
+
+jobs:
+  vue-build:
+    uses: humhub/module-coding-standards/.github/workflows/vue-build.yml@main
+    with:
+      module-id: mail
