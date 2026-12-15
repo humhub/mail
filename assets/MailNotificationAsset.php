@@ -4,7 +4,6 @@ namespace humhub\modules\mail\assets;
 
 use humhub\components\assets\AssetBundle;
 use humhub\modules\mail\helpers\Url;
-use Yii;
 
 /**
  * Created by PhpStorm.
@@ -35,9 +34,6 @@ class MailNotificationAsset extends AssetBundle
                 'url' => [
                     'count' => Url::toMessageCountUpdate(),
                     'list' => Url::toNotificationList(),
-                ],
-                'text' => [
-                    'unreadCount' => Yii::t('MailModule.base', '{count} unread'),
                 ],
             ],
         ]);

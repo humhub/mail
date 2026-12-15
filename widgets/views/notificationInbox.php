@@ -16,8 +16,8 @@ $canStartConversation = Yii::$app->user->can(StartConversation::class);
 
 ?>
 <div class="btn-group">
-    <a href="#" id="icon-messages" data-bs-toggle="dropdown"><?= Icon::get('mail') ?><span class="visually-hidden"><?= Html::encode(Yii::t('MailModule.base', 'Conversations')) ?><span id="icon-messages-count"></span></span></a>
-    <?= Badge::danger()->id('badge-messages')->cssClass('d-none')->options(['aria-hidden' => 'true']) ?>
+    <a href="#" id="icon-messages" data-bs-toggle="dropdown" aria-label="<?= Html::encode(Yii::t('MailModule.base', 'Conversations')) ?>"><?= Icon::get('mail') ?></a>
+    <?= Badge::danger()->id('badge-messages')->cssClass('d-none') ?>
     <ul id="dropdown-messages" class="dropdown-menu mail-inbox-messages">
         <li>
             <div class="dropdown-header">

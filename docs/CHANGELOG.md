@@ -3,7 +3,6 @@ Changelog
 
 3.5.0 (Unreleased)
 ------------------
-- Fix: The messages icon in the top bar names its unread count for screen readers ("Conversations, 3 unread"), and the badge is hidden from them (humhub/humhub#8947)
 - Chg: Vue bundle rebuilt for the ES module runtime of the core 1.20, with its manifest (humhub/humhub#8878)
 - Fix: With the file rows of the core 1.20 a reply waits until its files are uploaded and clears the rows after it, so the next reply no longer shows the files sent before; uploads show their progress in the rows instead of a separate bar (humhub/humhub#8793)
 - Fix: The reply buttons stay in the message field instead of covering the remove button of the attached files' rows
