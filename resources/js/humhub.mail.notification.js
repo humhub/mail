@@ -56,11 +56,15 @@ humhub.module('mail.notification', function (module, require, $) {
     var setMailMessageCount = function (count) {
         // show or hide the badge for new messages
         var $badge = $('#badge-messages');
+        // the badge is hidden from screen readers: the link's name carries the count
+        var $count = $('#icon-messages-count');
         if (!count || parseInt(count) === 0) {
             $badge.addClass('d-none');
+            $count.empty();
             newMessageCount = 0;
         } else {
             $badge.removeClass('d-none');
+            $count.text(', ' + module.text('unreadCount').replace('{count}', count));
             newMessageCount = count;
             $badge.empty();
             $badge.append(count);
