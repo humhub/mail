@@ -103,6 +103,7 @@ return [
     'You left the conversation.' => '',
     'You\'ve exceeded your daily amount of new conversations.' => '',
     'edited' => '',
+    '{count} unread' => '',
     '{displayNames} sent you {count} messages' => '',
     '{displayNames} sent you {count} messages in {conversationTitle}' => '',
     '{displayNames} sent you {groupCount} messages.' => '',

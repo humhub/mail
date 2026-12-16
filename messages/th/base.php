@@ -104,6 +104,7 @@ return [
     'You joined the conversation.' => '',
     'You left the conversation.' => '',
     'edited' => '',
+    '{count} unread' => '',
     '{displayNames} sent you {count} messages' => '',
     '{displayNames} sent you {count} messages in {conversationTitle}' => '',
     '{displayNames} sent you {groupCount} messages.' => '',

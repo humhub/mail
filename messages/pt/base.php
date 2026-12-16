@@ -106,6 +106,7 @@ return [
     'Optional' => '',
     'Pin' => '',
     'You are not allowed to participate in this conversation. You have been blocked by: {userNames}.' => '',
+    '{count} unread' => '',
     '{displayNames} sent you {count} messages' => '',
     '{displayNames} sent you {count} messages in {conversationTitle}' => '',
     '{displayNames} sent you {groupCount} messages.' => '',

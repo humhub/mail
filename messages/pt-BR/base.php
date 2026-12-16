@@ -110,6 +110,7 @@ return [
     'Edit conversation subject' => '',
     'Edit subject' => '',
     'New message' => '',
+    '{count} unread' => '',
     '{displayNames} sent you {count} messages' => '',
     '{displayNames} sent you {count} messages in {conversationTitle}' => '',
     '{displayNames} sent you {groupCount} messages.' => '',
