@@ -50,15 +50,19 @@ class SendMailCest
 
     private function submitMessageMessageByModal(AcceptanceTester $I)
     {
-        $this->sendMessage($I, 'Sara', 'Hello there!', 'Just a test message.');
+        // The form keeps the recipient after the validation error, and the picker does not offer a chosen user again
+        $I->waitForText('Sara Tester', 10, '#createmessage-recipient + .picker-host .picker-chip');
+        $this->sendMessage($I, null, 'Hello there!', 'Just a test message.');
         $I->expectTo('see my message overview with the new conversation');
         $I->waitForText('Hello there!', 10, '#mail-conversation-header');
     }
 
     private function sendMessage(AcceptanceTester $I, $recipient, $title, $message)
     {
-        $I->selectUserFromPicker('#createmessage-recipient', $recipient);
-        $I->wait(2);
+        if ($recipient !== null) {
+            $I->selectUserFromPicker('#createmessage-recipient', $recipient);
+            $I->wait(2);
+        }
         $I->fillField('#createmessage-title', $title);
         $I->fillField('#createmessage-message .humhub-ui-richtext', $message);
         $I->click('Send', '#globalModal');
