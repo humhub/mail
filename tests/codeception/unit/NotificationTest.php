@@ -253,6 +253,29 @@ class NotificationTest extends HumHubDbTestCase
         $this->assertStringNotContainsString(str_repeat('Long text ', 60), $textBody);
     }
 
+    public function testMailLinksToTheBaseUrl()
+    {
+        // A request to another host the installation answers to
+        Yii::$app->urlManager->setHostInfo('http://other-host.example');
+
+        try {
+            $message = $this->createMessage('First', 'First', [User::findOne(['id' => 3])->guid]);
+            $this->assertMailSent(1);
+            $mail = $this->getYiiModule()->grabLastSentEmail();
+        } finally {
+            Yii::$app->urlManager->setHostInfo('http://localhost');
+        }
+
+        $html = $mail->getSymfonyEmail()->getHtmlBody();
+        $text = $mail->getSymfonyEmail()->getTextBody();
+        $this->assertStringNotContainsString('other-host.example', $html);
+        $this->assertStringNotContainsString('other-host.example', $text);
+        // The Base URL "http://localhost" of the test configuration
+        $notification = NotificationManager::fromRecord($this->notificationRows(ConversationNotification::class, $message->messageInstance)[0]);
+        $this->assertStringContainsString('Reply now: ' . $notification->getEntryUrl(), $text);
+        $this->assertStringContainsString(\yii\helpers\Html::encode($notification->getEntryUrl()), $html);
+    }
+
     public function testNotificationLinksToTheConversation()
     {
         $message = $this->createMessage('First', 'First', [User::findOne(['id' => 3])->guid]);
