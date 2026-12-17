@@ -5,7 +5,7 @@ use humhub\modules\mail\models\forms\CreateMessage;
 use humhub\modules\mail\models\forms\InboxFilterForm;
 use humhub\modules\mail\models\MessageTag;
 use humhub\modules\mail\widgets\ConversationTagPicker;
-use humhub\modules\ui\filter\widgets\PickerFilterInput;
+use humhub\widgets\filter\PickerFilterInput;
 use humhub\modules\user\models\User;
 use tests\codeception\_support\HumHubDbTestCase;
 
