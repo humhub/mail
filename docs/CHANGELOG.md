@@ -1,8 +1,8 @@
 Changelog
 =========
 
-3.4.7 (Unreleased)
-------------------
+3.4.7 (December 17, 2026)
+-------------------------
 - Fix #531: Endless loading requests in a conversation without message entries (e.g. only "joined"/"left" entries left)
 - Fix: Adding a participant to a conversation (REST API, web form) checks the private message permission and blocking as starting one does
 
