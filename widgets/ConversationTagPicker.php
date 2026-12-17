@@ -28,7 +28,31 @@ class ConversationTagPicker extends BasePicker
 
     public function init()
     {
+        // The inbox filter loads its selection by the IDs of the request (PickerFilterInput)
+        if (is_array($this->selection)) {
+            $this->selection = $this->filterOwnTags($this->selection);
+        }
+
         $this->defaultResults = MessageTag::findByUser(Yii::$app->user->id)->all();
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function loadItems($selection = null)
+    {
+        return $this->filterOwnTags(parent::loadItems($selection));
+    }
+
+    /**
+     * Leaves out the tags of other users, which the current user may not see
+     */
+    private function filterOwnTags(array $items): array
+    {
+        return array_values(array_filter(
+            $items,
+            fn($item) => !$item instanceof MessageTag || (int)$item->user_id === (int)Yii::$app->user->id,
+        ));
     }
 
     /**

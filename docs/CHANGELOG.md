@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.4.8 (Unreleased)
+------------------
+- Fix: The tag filter of the inbox only shows the user's own tags
+
 3.4.7 (December 17, 2026)
 -------------------------
 - Fix #531: Endless loading requests in a conversation without message entries (e.g. only "joined"/"left" entries left)
