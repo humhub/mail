@@ -4,6 +4,8 @@
 use humhub\modules\mail\models\forms\CreateMessage;
 use humhub\modules\mail\models\forms\InboxFilterForm;
 use humhub\modules\mail\models\MessageTag;
+use humhub\modules\mail\widgets\ConversationTagPicker;
+use humhub\modules\ui\filter\widgets\PickerFilterInput;
 use humhub\modules\user\models\User;
 use tests\codeception\_support\HumHubDbTestCase;
 
@@ -36,6 +38,32 @@ class InboxFilterFormTest extends HumHubDbTestCase
         $this->assertTrue($message->save());
 
         return $message;
+    }
+
+    public function testTagFilterShowsOnlyOwnTags()
+    {
+        $foreignTag = new MessageTag(['user_id' => 3, 'name' => 'Tag of User2']);
+        $this->assertTrue($foreignTag->save());
+        $ownTag = new MessageTag(['user_id' => 2, 'name' => 'Tag of User1']);
+        $this->assertTrue($ownTag->save());
+
+        $this->becomeUser('User1');
+        Yii::$app->request->setQueryParams(['tags' => [$foreignTag->id, $ownTag->id]]);
+
+        try {
+            $html = PickerFilterInput::widget([
+                'id' => 'tags', 'category' => 'tags',
+                'picker' => ConversationTagPicker::class,
+                'pickerOptions' => ['id' => 'inbox-tag-picker', 'name' => 'tags'],
+            ]);
+        } finally {
+            Yii::$app->request->setQueryParams([]);
+        }
+
+        $this->assertStringContainsString('Tag of User1', $html);
+        $this->assertStringNotContainsString('Tag of User2', $html);
+
+        $this->assertSame([$ownTag->id], array_map(fn(MessageTag $tag) => $tag->id, (new ConversationTagPicker())->loadItems([$foreignTag->id, $ownTag->id])));
     }
 
     public function testTermFilterMatchesTitle()

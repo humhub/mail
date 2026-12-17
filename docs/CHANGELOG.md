@@ -32,6 +32,10 @@ Changelog
 - Enh: Compatibility with the core picker that replaces Select2 (humhub/humhub#8677)
 - Enh: The "Send message" action is on every user card of the core, not only in the People browser (`VueExtensions::USER_CARD`, humhub/humhub#8833)
 
+3.4.8 (December 17, 2026)
+-------------------------
+- Fix: The tag filter of the inbox only shows the user's own tags
+
 3.4.7 (December 17, 2026)
 -------------------------
 - Fix #531: Endless loading requests in a conversation without message entries (e.g. only "joined"/"left" entries left)
