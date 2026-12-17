@@ -395,6 +395,7 @@ paths:
       tags:
         - Recipient
       summary: Remove recipient from conversation
+      description: Any participant can remove themselves. Only the creator of the conversation can remove other participants.
       parameters:
         - in: path
           name: messageId
@@ -420,7 +421,9 @@ paths:
         "400":
           description: User is not a participant of the conversation.
         "403":
-          description: You must be a participant of the conversation.
+          description:
+            - You must be a participant of the conversation.
+            - You cannot remove other participants from the conversation.
         "404":
           description: Message not found!
   "/mail/{messageId}/tags":

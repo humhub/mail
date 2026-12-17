@@ -67,7 +67,7 @@ class UserController extends BaseController
     }
 
     /**
-     * Leave a participant from conversation
+     * Leave the conversation, or remove a participant from it as the creator of the conversation
      *
      * @param $messageId
      * @param $userId
@@ -79,13 +79,20 @@ class UserController extends BaseController
         $message = MessageController::getMessage($messageId);
         $user = $this->getUser($userId);
 
+        // A participant can leave the conversation, as in the web interface. Only the creator of the conversation,
+        // who also may rename it (see Message::canEditTitle()), can remove others.
+        if ((int) $user->id !== (int) Yii::$app->user->id && (int) $message->created_by !== (int) Yii::$app->user->id) {
+            return $this->returnError(403, 'You cannot remove other participants from the conversation.');
+        }
+
         if (!$message->isParticipant($user)) {
             return $this->returnError(400, 'User is not a participant of the conversation.');
         }
 
         $message->leave($userId);
 
-        return $this->actionIndex($messageId);
+        // Not through actionIndex(): who left the conversation may not list its participants anymore
+        return RestDefinitions::getMessageUsers($message);
     }
 
     /**

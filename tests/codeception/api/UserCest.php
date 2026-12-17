@@ -97,12 +97,39 @@ class UserCest extends HumHubApiTestCest
             return;
         }
 
-        $I->wantTo('remove recipient from the conversation');
-        $I->amUser2();
+        $I->wantTo('remove a recipient from my conversation');
+        $I->amAdmin();
         $I->sendDelete('mail/3/user/2');
         $I->seeUserDefinitions(['Admin', 'User2']);
 
         $I->sendDelete('mail/3/user/2');
         $I->seeBadResponseContainsJson(['message' => 'User is not a participant of the conversation.']);
+    }
+
+    public function testCannotRemoveRecipientFromConversationOfOthers(ApiTester $I)
+    {
+        if (!$this->isRestModuleEnabled()) {
+            return;
+        }
+
+        $I->wantTo('not remove another recipient from a conversation started by someone else');
+        $I->amUser2();
+        $I->sendDelete('mail/3/user/2');
+        $I->seeForbiddenResponseContainsJson(['message' => 'You cannot remove other participants from the conversation.']);
+
+        $I->sendGet('mail/3/users');
+        $I->seeUserDefinitions(['Admin', 'User1', 'User2']);
+    }
+
+    public function testLeaveConversation(ApiTester $I)
+    {
+        if (!$this->isRestModuleEnabled()) {
+            return;
+        }
+
+        $I->wantTo('leave a conversation started by someone else');
+        $I->amUser2();
+        $I->sendDelete('mail/3/user/3');
+        $I->seeUserDefinitions(['Admin', 'User1']);
     }
 }
