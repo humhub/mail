@@ -32,9 +32,10 @@ Changelog
 - Enh: Compatibility with the core picker that replaces Select2 (humhub/humhub#8677)
 - Enh: The "Send message" action is on every user card of the core, not only in the People browser (`VueExtensions::USER_CARD`, humhub/humhub#8833)
 
-3.4.7 (Unreleased)
-------------------
+3.4.7 (December 17, 2026)
+-------------------------
 - Fix #531: Endless loading requests in a conversation without message entries (e.g. only "joined"/"left" entries left)
+- Fix: Adding a participant to a conversation (REST API, web form) checks the private message permission and blocking as starting one does
 
 3.4.6 (October 4, 2026)
 -----------------------

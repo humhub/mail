@@ -73,7 +73,7 @@ class InviteParticipantForm extends Model
                     $this->addError($attribute, Yii::t('MailModule.base', "You cannot send a email to yourself!"));
                 } elseif ($this->message->isParticipant($user)) {
                     $this->addError($attribute, Yii::t('MailModule.base', "User {name} is already participating!", ['name' => $name]));
-                } elseif (!$user->can(SendMail::class) && !Yii::$app->user->isAdmin()) {
+                } elseif ($user->isBlockedForUser() || (!$user->can(SendMail::class) && !Yii::$app->user->isAdmin())) {
                     $this->addError($attribute, Yii::t('MailModule.base', "You are not allowed to send user {name} is already!", ['name' => $name]));
                 } else {
                     $this->recipientUsers[] = $user;
