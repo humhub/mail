@@ -10,6 +10,7 @@ namespace humhub\modules\mail\controllers\rest;
 
 use humhub\modules\rest\components\BaseController;
 use humhub\modules\mail\helpers\RestDefinitions;
+use humhub\modules\mail\permissions\SendMail;
 use humhub\modules\user\models\User;
 use Yii;
 use yii\web\HttpException;
@@ -47,6 +48,11 @@ class UserController extends BaseController
 
         if ($message->isParticipant($user)) {
             return $this->returnError(400, 'User is already a participant of the conversation.');
+        }
+
+        // As when starting a conversation, see CreateMessage::canSendToUser()
+        if ($user->isBlockedForUser() || (!Yii::$app->user->isAdmin() && !$user->can(SendMail::class))) {
+            return $this->returnError(403, 'You are not allowed to send messages to this user.');
         }
 
         if ($message->addRecepient($user)) {
