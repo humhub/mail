@@ -82,7 +82,7 @@ class CreateMessage extends Model
      */
     public function checkRecipient($attribute, $params)
     {
-        if (empty($this->$attribute)) {
+        if (empty($this->{$attribute})) {
             return;
         }
 
