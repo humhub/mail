@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.4.9 (Unreleased)
+------------------
+- Enh: Automated code refactoring for HumHub 1.19 using Rector
+
 3.4.8 (December 17, 2026)
 -------------------------
 - Fix: The tag filter of the inbox only shows the user's own tags

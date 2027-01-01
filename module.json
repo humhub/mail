@@ -1,37 +1,37 @@
 {
-  "id": "mail",
-  "name": "Messenger",
-  "description": "Engage in private conversations with colleagues and teams through secure messaging.",
-  "keywords": [
-    "mail",
-    "messaging",
-    "messenger",
-    "communication"
-  ],
-  "version": "3.4.8",
-  "humhub": {
-    "minVersion": "1.19",
-    "maxVersion": "1.19"
-  },
-  "homepage": "https://github.com/humhub/mail",
-  "authors": [
-    {
-      "name": "Andreas Strobel"
+    "id": "mail",
+    "name": "Messenger",
+    "description": "Engage in private conversations with colleagues and teams through secure messaging.",
+    "keywords": [
+        "mail",
+        "messaging",
+        "messenger",
+        "communication"
+    ],
+    "version": "3.4.9",
+    "humhub": {
+        "minVersion": "1.19",
+        "maxVersion": "1.19"
     },
-    {
-      "name": "Lucas Bartholemy"
-    },
-    {
-      "name": "Julian Harrer"
-    }
-  ],
-  "screenshots": [
-    "resources/screenshot1.png",
-    "resources/screenshot2.png",
-    "resources/screenshot3.png",
-    "resources/screenshot4.png",
-    "resources/screenshot5.png",
-    "resources/screenshot6.png",
-    "resources/screenshot7.png"
-  ]
+    "homepage": "https://github.com/humhub/mail",
+    "authors": [
+        {
+            "name": "Andreas Strobel"
+        },
+        {
+            "name": "Lucas Bartholemy"
+        },
+        {
+            "name": "Julian Harrer"
+        }
+    ],
+    "screenshots": [
+        "resources/screenshot1.png",
+        "resources/screenshot2.png",
+        "resources/screenshot3.png",
+        "resources/screenshot4.png",
+        "resources/screenshot5.png",
+        "resources/screenshot6.png",
+        "resources/screenshot7.png"
+    ]
 }
